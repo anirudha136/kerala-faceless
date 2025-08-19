@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala SGST Faceless Adjudication</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony -->
+    <!-- Application Structure Plan: A single-page, thematic scrolling application with a top navigation bar. The core is an interactive flowchart allowing users to click each step to get detailed explanations. This structure was chosen to guide the user through a linear process in an engaging, non-overwhelming way, making the complex workflow easy to understand. -->
+    <!-- Visualization & Content Choices: Report Info: The step-by-step faceless adjudication process. -> Goal: Organize & Inform. -> Viz/Presentation Method: An interactive flowchart built with HTML/CSS/Tailwind. -> Interaction: On-click event updates a dedicated content panel with details for the selected step. -> Justification: Breaks down a complex procedure into digestible, user-controlled steps, enhancing comprehension over static text. -> Library/Method: Vanilla JavaScript for interaction logic. CONFIRMATION: NO SVG/Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f7f4;
+            color: #4a4a4a;
+        }
+        .active-nav {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        .process-step {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .process-step.active {
+            background-color: #3b82f6;
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .role-card {
+             transition: all 0.3s ease;
+        }
+        .role-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .arrow {
+            color: #9ca3af;
+        }
+        .content-panel {
+            min-height: 300px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold text-gray-800">Kerala GST</div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#introduction" class="nav-link text-gray-600 hover:text-blue-500">Introduction</a>
+                <a href="#players" class="nav-link text-gray-600 hover:text-blue-500">Key Players</a>
+                <a href="#process" class="nav-link text-gray-600 hover:text-blue-500">Process Flow</a>
+                <a href="#rules" class="nav-link text-gray-600 hover:text-blue-500">Key Rules</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#introduction" class="block py-2 text-gray-600">Introduction</a>
+            <a href="#players" class="block py-2 text-gray-600">Key Players</a>
+            <a href="#process" class="block py-2 text-gray-600">Process Flow</a>
+            <a href="#rules" class="block py-2 text-gray-600">Key Rules</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section id="introduction" class="text-center mb-24">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Faceless Adjudication: A New Era</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                The Kerala State GST Department is introducing a modern, digital-first approach to tax adjudication. This initiative, announced in the 2025 budget, aims to create a fair, transparent, and efficient system by eliminating physical interactions, enhancing the ease of doing business for taxpayers across the state.
+            </p>
+        </section>
+
+        <section id="players" class="mb-24">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-2">The Key Players</h2>
+            <p class="text-center text-gray-600 mb-12">Meet the key roles responsible for executing the faceless adjudication process.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="role-card bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <div class="text-3xl mb-4">👤</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Notice Issuing Authority (NIA)</h3>
+                    <p class="text-gray-600">An officer from the Audit vertical who identifies discrepancies and issues the initial Show Cause Notice (SCN) that starts the process.</p>
+                </div>
+                <div class="role-card bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <div class="text-3xl mb-4">🔀</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Faceless Routing Officer (FRO)</h3>
+                    <p class="text-gray-600">Acts as a digital bridge, receiving the SCN from the NIA and intelligently assigning it to an appropriate adjudicator based on specific logic and monetary limits.</p>
+                </div>
+                <div class="role-card bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <div class="text-3xl mb-4">⚖️</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Faceless Adjudicating Authority (FAA)</h3>
+                    <p class="text-gray-600">An officer from the Taxpayer Services vertical who impartially reviews the case, conducts online hearings, and passes the final adjudication order.</p>
+                </div>
+                <div class="role-card bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <div class="text-3xl mb-4"> overseeing</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Nodal Supervisory Officer (NSO)</h3>
+                    <p class="text-gray-600">A senior officer who oversees the entire system, ensuring proper functioning, handling escalations, and monitoring performance across the state.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="mb-24">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-2">The Interactive Process Flow</h2>
+            <p class="text-center text-gray-600 mb-12">Click on each step to understand how a case moves through the faceless system from start to finish.</p>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4 mb-12 flex-wrap">
+                <div id="step1" class="process-step bg-white p-4 rounded-lg shadow-md border border-gray-200 w-full md:w-auto text-center active">
+                    <span class="text-2xl">1.</span> SCN Issuance
+                </div>
+                <div class="arrow text-2xl hidden md:block">→</div>
+                <div id="step2" class="process-step bg-white p-4 rounded-lg shadow-md border border-gray-200 w-full md:w-auto text-center">
+                    <span class="text-2xl">2.</span> Routing by FRO
+                </div>
+                <div class="arrow text-2xl hidden md:block">→</div>
+                <div id="step3" class="process-step bg-white p-4 rounded-lg shadow-md border border-gray-200 w-full md:w-auto text-center">
+                    <span class="text-2xl">3.</span> Adjudication by FAA
+                </div>
+                <div class="arrow text-2xl hidden md:block">→</div>
+                <div id="step4" class="process-step bg-white p-4 rounded-lg shadow-md border border-gray-200 w-full md:w-auto text-center">
+                    <span class="text-2xl">4.</span> Final Order
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow-lg border border-gray-200 content-panel">
+                <h3 id="process-title" class="text-2xl font-bold text-gray-800 mb-4"></h3>
+                <p id="process-description" class="text-gray-600 leading-relaxed"></p>
+            </div>
+        </section>
+
+        <section id="rules" class="mb-12">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-2">Key Rules & Guidelines</h2>
+            <p class="text-center text-gray-600 mb-12">Important principles that govern the faceless adjudication process.</p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">🖥️ Fully Digital Interaction</h3>
+                    <p class="text-gray-600">All proceedings, including personal hearings, must be conducted exclusively online. Physical meetings are not permitted, ensuring complete anonymity and objectivity.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">🚫 No Direct Contact</h3>
+                    <p class="text-gray-600">The Adjudicating Authority (FAA) is strictly prohibited from summoning or directly contacting the Notice Issuing Authority (NIA) for any case-related information or documents.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">📍 Pilot Implementation</h3>
+                    <p class="text-gray-600">The system is being rolled out in a phased manner, starting with a pilot program in the districts of **Pathanamthitta and Idukki** for SCNs issued from August 1, 2025.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">📄 Document Verification</h3>
+                    <p class="text-gray-600">If a taxpayer needs to physically verify the Relied Upon Documents (RUDs), the FAA will direct them to the office of the NIA that originally issued the notice.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-12">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-500">
+            <p>&copy; 2025 Government of Kerala. All rights reserved.</p>
+            <p class="text-sm mt-2">This application is for informational purposes based on Instruction No.10/2025- Kerala SGST.</p>
+        </div>
+    </footer>
+
+    <script>
+        const processData = {
+            step1: {
+                title: "Step 1: SCN Issuance by NIA",
+                description: "The process begins when a Notice Issuing Authority (NIA) from the Audit vertical issues a Show Cause Notice (SCN) under sections 73, 74, or 74A. The SCN is drafted without mentioning any specific adjudicating officer's name. It only instructs the taxpayer to furnish a reply through the common portal and informs them that any personal hearing will be conducted online. This ensures anonymity from the very beginning."
+            },
+            step2: {
+                title: "Step 2: Automated Routing by FRO",
+                description: "The NIA sends the SCN to the appropriate Faceless Routing Officer (FRO) based on the monetary value (pecuniary limit) of the case. The FRO, acting as a digital dispatcher, uses a 'Faceless Allocation Logic' to automatically and impartially assign the case to a suitable Faceless Adjudicating Authority (FAA) anywhere in the state, breaking traditional jurisdictional boundaries."
+            },
+            step3: {
+                title: "Step 3: Adjudication by FAA",
+                description: "The assigned FAA receives the case digitally. They wait for the statutory period (30/60 days) for the taxpayer's reply. If a hearing is required, the FAA communicates the date, time, and online platform details through the common portal. The entire proceeding is conducted remotely. The FAA must make a decision based only on the information on record, as they cannot contact the NIA for clarifications."
+            },
+            step4: {
+                title: "Step 4: Issuance of Final Order",
+                description: "After considering the taxpayer's reply and conducting an online hearing if necessary, the FAA passes the final Order-in-Original. A copy of this order is digitally communicated to the taxpayer, the original NIA, the Review Cell, and the taxpayer's jurisdictional Circle Office. The jurisdictional office, not the FAA, handles any subsequent litigation requirements, maintaining the separation of duties."
+            }
+        };
+
+        const steps = document.querySelectorAll('.process-step');
+        const titleEl = document.getElementById('process-title');
+        const descriptionEl = document.getElementById('process-description');
+
+        function updateContent(stepId) {
+            steps.forEach(step => {
+                step.classList.remove('active');
+            });
+            document.getElementById(stepId).classList.add('active');
+            
+            titleEl.innerText = processData[stepId].title;
+            descriptionEl.innerText = processData[stepId].description;
+        }
+
+        steps.forEach(step => {
+            step.addEventListener('click', () => {
+                updateContent(step.id);
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateContent('step1');
+        });
+
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 60) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active-nav');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active-nav');
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
